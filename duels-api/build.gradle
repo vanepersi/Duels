@@ -1,0 +1,25 @@
+dependencies {
+    compileOnly('org.jetbrains:annotations-java5:24.1.0')
+    compileOnly 'io.papermc.paper:paper-api:26.1.2.build.74-stable'
+    implementation('io.papermc:paperlib:1.0.8')
+}
+
+java {
+    withJavadocJar()
+}
+
+tasks.javadoc {
+    options.encoding = 'UTF-8'
+    failOnError = false // Spigot projects often throw warnings; this prevents build failure
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            groupId = project.group.toString()
+            artifactId = project.name.toLowerCase()
+            version = project.version
+            from components.java
+        }
+    }
+}
